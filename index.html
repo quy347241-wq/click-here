@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Đi chơi với tui nha 💖</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      width:100%;
+      height:100vh;
+      overflow:hidden;
+      background:linear-gradient(135deg,#ffd6e7,#fff0f6);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+
+    .container{
+      text-align:center;
+      position:relative;
+      padding:20px;
+    }
+
+    h1{
+      color:#ff4f8b;
+      font-size:42px;
+      margin-bottom:25px;
+    }
+
+    .gif{
+      width:260px;
+      border-radius:20px;
+      margin-bottom:25px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.15);
+    }
+
+    .buttons{
+      position:relative;
+      width:700px;
+      height:350px;
+      margin:auto;
+    }
+
+    button{
+      position:absolute;
+      border:none;
+      border-radius:16px;
+      cursor:pointer;
+      transition:0.25s;
+      font-weight:bold;
+    }
+
+    #yesBtn{
+      background:#ff4f8b;
+      color:white;
+      padding:15px 35px;
+      font-size:28px;
+      left:160px;
+      top:130px;
+      box-shadow:0 5px 10px rgba(255,79,139,0.4);
+    }
+
+    #noBtn{
+      background:white;
+      color:#ff4f8b;
+      border:3px solid #ff4f8b;
+      padding:15px 35px;
+      font-size:28px;
+      left:360px;
+      top:130px;
+      max-width:320px;
+    }
+
+    #finalScreen{
+      display:none;
+      animation:fadeIn 1s;
+    }
+
+    #finalScreen h2{
+      color:#ff4f8b;
+      font-size:52px;
+      margin-top:20px;
+    }
+
+    #finalGif{
+      width:320px;
+      border-radius:25px;
+      margin-top:20px;
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:scale(0.7);
+      }
+      to{
+        opacity:1;
+        transform:scale(1);
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div id="mainContent">
+
+    <h1>Đi chơi với tui nha 🥺💖</h1>
+
+    <img
+      id="cuteGif"
+      class="gif"
+      src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif"
+    >
+
+    <div class="buttons">
+
+      <button id="yesBtn">
+        Có 💕
+      </button>
+
+      <button id="noBtn">
+        Không 😭
+      </button>
+
+    </div>
+
+  </div>
+
+  <div id="finalScreen">
+
+    <img
+      id="finalGif"
+      src="https://media.giphy.com/media/LYJLrM8VkBmyCKOd1O/giphy.gif"
+    >
+
+    <h2>
+      Tớ biết cậu sẽ đồng ý mà 💖
+    </h2>
+
+  </div>
+
+</div>
+
+<script>
+
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+
+const cuteGif = document.getElementById("cuteGif");
+
+const mainContent =
+document.getElementById("mainContent");
+
+const finalScreen =
+document.getElementById("finalScreen");
+
+
+let noSize = 28;
+let yesSize = 28;
+
+let clickCount = 0;
+
+
+// Các câu thay đổi theo số lần bấm
+const noTexts = [
+
+  "Cậu chắc chưa? 🥺",
+
+  "Đừng mà !!! 😭",
+
+  "Cậu từ chối tớ sẽ khóc đấy 💔",
+
+  "Khóc to nữa này hu hu 😭",
+
+  "Cho tớ một cơ hội đi mà 💖",
+
+  "Tớ chỉ muốn đi chơi với cậu thôi 🥹",
+
+  "Tim tớ tan vỡ mất 💔",
+
+  "Tớ buồn thật đó 😭",
+
+  "Đi màaaaaaa 💕",
+
+  "Cậu nỡ lòng nào sao 😢",
+
+  "Tớ sẽ nhớ cậu cả ngày mất 💭",
+
+  "Không có cậu sẽ chán lắm 🥺",
+
+  "Tớ chuẩn bị đồ ăn ngon rồi đó 🍰",
+
+  "Đi với tớ một chút thôi mà 💞",
+
+  "Cậu đáng yêu nên phải đồng ý 😳",
+
+  "Tớ biết cậu thương tớ mà 💖"
+
+];
+
+
+// gif đổi liên tục
+const gifList = [
+
+  "https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif",
+
+  "https://media.giphy.com/media/l3vR85PnGsBwu1PFK/giphy.gif",
+
+  "https://media.giphy.com/media/ICOgUNjpvO0PC/giphy.gif",
+
+  "https://media.giphy.com/media/fxsqOYnIMEefC/giphy.gif",
+
+  "https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif"
+
+];
+
+
+
+noBtn.addEventListener("click", () => {
+
+  clickCount++;
+
+  // đổi text
+  if(clickCount <= noTexts.length){
+
+    noBtn.innerText =
+    noTexts[clickCount - 1];
+  }
+  else{
+
+    noBtn.innerText =
+    "Tớ vẫn chờ câu trả lời của cậu 💖";
+  }
+
+
+  // đổi gif
+  cuteGif.src =
+  gifList[clickCount % gifList.length];
+
+
+  // nút không nhỏ dần
+  if(noSize > 10){
+
+    noSize -= 2;
+
+    noBtn.style.fontSize =
+    noSize + "px";
+  }
+
+
+  // nút có to dần
+  yesSize += 8;
+
+  yesBtn.style.fontSize =
+  yesSize + "px";
+
+  yesBtn.style.padding =
+  (yesSize/2) + "px " +
+  (yesSize+15) + "px";
+
+
+  // chạy lung tung càng lúc càng nhiều
+  const maxX =
+  window.innerWidth -
+  noBtn.offsetWidth;
+
+  const maxY =
+  window.innerHeight -
+  noBtn.offsetHeight;
+
+  const randomX =
+  Math.random() * maxX;
+
+  const randomY =
+  Math.random() * maxY;
+
+  noBtn.style.position = "fixed";
+
+  noBtn.style.left =
+  randomX + "px";
+
+  noBtn.style.top =
+  randomY + "px";
+
+});
+
+
+
+yesBtn.addEventListener("click", () => {
+
+  mainContent.style.display = "none";
+
+  finalScreen.style.display = "block";
+
+});
+
+</script>
+
+</body>
+</html>
